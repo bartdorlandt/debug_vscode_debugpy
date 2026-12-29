@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    ports:
+      # Bound to localhost only: an open debugpy port lets anyone run code in the container.
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - .:/app
+    environment:
+      LOG_LEVEL: DEBUG

@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run pops.py",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/pops.py",
+      "console": "integratedTerminal",
+      "env": { "LOG_LEVEL": "DEBUG" }
+    },
+    {
+      "name": "Attach to container",
+      "type": "debugpy",
+      "request": "attach",
+      "connect": { "host": "localhost", "port": 5678 },
+      "pathMappings": [{ "localRoot": "${workspaceFolder}", "remoteRoot": "/app" }],
+      "justMyCode": true
+    }
+  ]
+}

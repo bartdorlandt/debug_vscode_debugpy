@@ -1,0 +1,57 @@
+version: "3"
+
+vars:
+  CURL_OPTIONS: "-s"
+
+tasks:
+  default: task -l --sort none
+
+  clean:
+    desc: Clean up the environment
+    cmds:
+      - rm -f pops.log
+
+  up:
+    desc: Build and start the API container (debugpy on localhost:5678)
+    cmds:
+      - docker compose up -d --build
+
+  down:
+    desc: Stop and remove the API container
+    cmds:
+      - docker compose down
+
+  pops:
+    desc: Run the pops script
+    cmds:
+      - uv run pops.py
+
+  pops:log:
+    desc: Run the pops script with logging
+    cmds:
+      - uv run pops_logging.py
+
+  pops:log:debug:
+    desc: Run the pops script with logging at debug level
+    cmds:
+      - LOG_LEVEL=DEBUG task pops:log
+
+  curl:
+    desc: Make a curl request to the API
+    cmds:
+      - curl {{.CURL_OPTIONS}} http://localhost:8000/pops
+
+  curl:jq:
+    desc: Make a curl request to the API and format with jq
+    cmds:
+      - curl {{.CURL_OPTIONS}} http://localhost:8000/pops | jq
+
+  curl:fra:
+    desc: Make a curl request to the API for pop fra
+    cmds:
+      - curl {{.CURL_OPTIONS}} http://localhost:8000/pops/fra
+
+  curl:par:
+    desc: Make a curl request to the API for pop par
+    cmds:
+      - curl {{.CURL_OPTIONS}} http://localhost:8000/pops/par

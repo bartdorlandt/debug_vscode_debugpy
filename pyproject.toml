@@ -1,0 +1,12 @@
+[project]
+name = "pop-debug-demo"
+version = "0.1.0"
+description = "Demo for efficient Python debugging: print, logging, VS Code breakpoints and debugpy in Docker."
+readme = "README.md"
+keywords = ["debugging", "debugpy", "vscode", "breakpoints", "logging", "fastapi", "docker", "python"]
+requires-python = ">=3.13"
+dependencies = [
+    "debugpy>=1.8.23",
+    "fastapi>=0.169.1",
+    "uvicorn>=0.58.0",
+]
