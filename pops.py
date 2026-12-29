@@ -17,6 +17,7 @@ def report(pops=POPS):
         budget = BUDGET_MS[pop["region"]]
         samples = pop["samples"]
         # print(f"checking, pop {pop["name"]}, samples {samples}")
+        # print(f"checking, {pop["name"]=}, {samples=}")
         stats = analyze(samples, budget)
         results.append({"pop": pop["name"], "region": pop["region"], **stats})
     return results
